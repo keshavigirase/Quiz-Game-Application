@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillCraft Quiz Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="header">
+                <h1><i class="fas fa-brain"></i> SkillCraft Quiz</h1>
+                <p>Test your knowledge across multiple categories</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3 id="total-score">0</h3>
+                    <p>Total Score</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3 id="games-played">0</h3>
+                    <p>Games Played</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-percentage"></i>
+                    <h3 id="accuracy">0%</h3>
+                    <p>Accuracy</p>
+                </div>
+            </div>
+
+            <div class="category-selection">
+                <h2>Choose a Category</h2>
+                <div class="categories">
+                    <button class="category-btn" data-category="general" data-color="#3498db">
+                        <i class="fas fa-globe"></i>
+                        <span>General Knowledge</span>
+                    </button>
+                    <button class="category-btn" data-category="science" data-color="#2ecc71">
+                        <i class="fas fa-flask"></i>
+                        <span>Science</span>
+                    </button>
+                    <button class="category-btn" data-category="technology" data-color="#e74c3c">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Technology</span>
+                    </button>
+                    <button class="category-btn" data-category="history" data-color="#f39c12">
+                        <i class="fas fa-landmark"></i>
+                        <span>History</span>
+                    </button>
+                    <button class="category-btn" data-category="sports" data-color="#9b59b6">
+                        <i class="fas fa-football-ball"></i>
+                        <span>Sports</span>
+                    </button>
+                    <button class="category-btn" data-category="mixed" data-color="#34495e">
+                        <i class="fas fa-random"></i>
+                        <span>Mixed</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="difficulty-selection">
+                <h2>Select Difficulty</h2>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn" data-difficulty="easy">
+                        <i class="fas fa-smile"></i>
+                        Easy
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="medium">
+                        <i class="fas fa-meh"></i>
+                        Medium
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="hard">
+                        <i class="fas fa-fire"></i>
+                        Hard
+                    </button>
+                </div>
+            </div>
+
+            <button id="start-quiz" class="start-btn" disabled>
+                <i class="fas fa-play"></i>
+                Start Quiz
+            </button>
+
+            <button id="leaderboard-btn" class="secondary-btn">
+                <i class="fas fa-medal"></i>
+                Leaderboard
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span id="question-counter">1/10</span>
+                    <span id="category-display"></span>
+                    <span id="difficulty-display"></span>
+                </div>
+                <div class="timer-container">
+                    <div class="timer-circle">
+                        <span id="timer">30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text"></h2>
+                <div id="question-image"></div>
+            </div>
+
+            <div class="answers-container">
+                <button class="answer-btn" data-answer="0"></button>
+                <button class="answer-btn" data-answer="1"></button>
+                <button class="answer-btn" data-answer="2"></button>
+                <button class="answer-btn" data-answer="3"></button>
+            </div>
+
+            <div class="quiz-controls">
+                <button id="hint-btn" class="hint-btn">
+                    <i class="fas fa-lightbulb"></i>
+                    Hint (<span id="hints-left">3</span> left)
+                </button>
+                <button id="skip-btn" class="skip-btn">
+                    <i class="fas fa-forward"></i>
+                    Skip (<span id="skips-left">2</span> left)
+                </button>
+            </div>
+
+            <div class="score-display">
+                <span>Score: <span id="current-score">0</span></span>
+                <span>Streak: <span id="streak">0</span></span>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <div class="results-header">
+                    <i class="fas fa-trophy trophy-icon"></i>
+                    <h1>Quiz Complete!</h1>
+                </div>
+
+                <div class="final-score">
+                    <h2 id="final-score-text">Your Score: 0/10</h2>
+                    <div class="score-percentage" id="score-percentage">0%</div>
+                </div>
+
+                <div class="performance-stats">
+                    <div class="stat">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Accuracy: <span id="final-accuracy">0%</span></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>Avg Time: <span id="avg-time">0s</span></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-fire"></i>
+                        <span>Best Streak: <span id="best-streak">0</span></span>
+                    </div>
+                </div>
+
+                <div class="results-breakdown">
+                    <h3>Question Breakdown</h3>
+                    <div id="question-review"></div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="play-again" class="primary-btn">
+                        <i class="fas fa-redo"></i>
+                        Play Again
+                    </button>
+                    <button id="home-btn" class="secondary-btn">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </button>
+                    <button id="share-score" class="share-btn">
+                        <i class="fas fa-share"></i>
+                        Share Score
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <div class="leaderboard-container">
+                <div class="leaderboard-header">
+                    <h1><i class="fas fa-medal"></i> Leaderboard</h1>
+                    <button id="close-leaderboard" class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="leaderboard-filters">
+                    <select id="leaderboard-category">
+                        <option value="all">All Categories</option>
+                        <option value="general">General Knowledge</option>
+                        <option value="science">Science</option>
+                        <option value="technology">Technology</option>
+                        <option value="history">History</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                    <select id="leaderboard-difficulty">
+                        <option value="all">All Difficulties</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label>Sound Effects</label>
+                    <input type="checkbox" id="sound-toggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Timer Duration (seconds)</label>
+                    <input type="range" id="timer-range" min="10" max="60" value="30">
+                    <span id="timer-value">30s</span>
+                </div>
+                <div class="setting-item">
+                    <label>Questions per Quiz</label>
+                    <select id="question-count">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+                <button id="close-settings" class="primary-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-actions">
+        <button id="settings-btn" class="floating-btn">
+            <i class="fas fa-cog"></i>
+        </button>
+        <button id="dark-mode-toggle" class="floating-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
